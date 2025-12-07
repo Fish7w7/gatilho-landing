@@ -340,6 +340,91 @@
         </div>
     </section>
 
+    <!-- Comparação com concorrentes -->
+    <section class="py-20 bg-gradient-to-br from-indigo-50 to-purple-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        Testamos os apps existentes. <span class="text-red-600">Todos têm problemas.</span>
+                    </h2>
+                    <p class="text-xl text-gray-600">
+                        Por isso decidimos criar algo melhor.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                            <span class="text-2xl">❌</span>
+                            <span>Apps atuais</span>
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">•</span>
+                                <span>Interface dos anos 2000</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">•</span>
+                                <span>Alertas que só funcionam quando você abre o app</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">•</span>
+                                <span>Dados atrasados (até 24h)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">•</span>
+                                <span>Overwhelm de informações</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">•</span>
+                                <span>Ruído demais (alerta toda hora)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-xl border-2 border-green-500">
+                        <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                            <span class="text-2xl">✅</span>
+                            <span class="text-green-600">Gatilho</span>
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span><strong>Design moderno</strong> e limpo</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span>Alertas que <strong>FUNCIONAM de verdade</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span><strong>Tempo real</strong> (plano premium)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span>Foco no <strong>essencial</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span>Filtra ruído com <strong>contexto inteligente</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <p class="text-gray-600 mb-4">
+                        Nosso foco: fazer <strong>uma coisa muito bem</strong>, em vez de tentar ser "tudo".
+                    </p>
+                    <a href="#waitlist" class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                        Quero Testar Primeiro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Pricing -->
     <section class="py-20 bg-gray-50">
         <div class="container mx-auto px-4">
@@ -710,12 +795,10 @@
         
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // Counter animation - busca número real do banco
         async function animateCounter() {
             const counter = document.getElementById('counter-users');
             
             try {
-                // Busca total de cadastros no banco
                 const { count, error } = await supabase
                     .from('waitlist')
                     .select('*', { count: 'exact', head: true });
@@ -754,12 +837,10 @@
                 return;
             }
 
-            // Desabilita botão para evitar duplo clique
             button.disabled = true;
             button.textContent = '⏳ Cadastrando...';
 
             try {
-                // Salva no Supabase
                 const { data, error } = await supabase
                     .from('waitlist')
                     .insert([
@@ -772,7 +853,6 @@
                     .select();
 
                 if (error) {
-                    // Se email já existe
                     if (error.code === '23505') {
                         alert('Este email já está na lista de espera! 🎉');
                         button.disabled = false;
@@ -782,12 +862,10 @@
                     throw error;
                 }
 
-                // Sucesso!
                 document.getElementById('form-container').classList.add('hidden');
                 document.getElementById('success-message').classList.remove('hidden');
                 document.getElementById('confirmed-email').textContent = email;
 
-                // Atualiza contador
                 const currentCount = parseInt(document.getElementById('counter-users').textContent);
                 document.getElementById('counter-users').textContent = currentCount + 1;
 
@@ -802,7 +880,6 @@
             }
         });
 
-        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -813,14 +890,13 @@
             });
         });
 
-        // Permitir Enter no formulário
         document.getElementById('email-input').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 document.getElementById('submit-btn').click();
             }
         });
 
-        // Initialize
+         
         animateCounter();
     </script>
 </body>
